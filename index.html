@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Blog Pro</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="header">
+      <div class="container navbar-inner">
+        <h1>Mini Blog Pro</h1>
+        <div>
+          <button onclick="toggleTheme()">🌙/☀️</button>
+          <button class="btn-primary" onclick="openModal()">+ Artikel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="Cari artikel..."
+        onkeyup="renderPosts()"
+      />
+
+      <div id="postList" class="grid"></div>
+
+      <div id="pagination" class="pagination"></div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <h2 id="modalTitle">Tambah Artikel</h2>
+
+        <input type="text" id="title" placeholder="Judul" />
+        <textarea id="content" rows="4" placeholder="Isi"></textarea>
+
+        <select id="category">
+          <option value="Teknologi">Teknologi</option>
+          <option value="Pendidikan">Pendidikan</option>
+          <option value="Hiburan">Hiburan</option>
+        </select>
+
+        <input type="text" id="tags" placeholder="Tag (pisah koma)" />
+        <input type="file" id="image" />
+
+        <button class="btn-primary" onclick="savePost()">Simpan</button>
+        <button class="btn-danger" onclick="closeModal()">Batal</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
